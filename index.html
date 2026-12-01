@@ -163,7 +163,7 @@
     /* 정산 요약 박스 */
     .summary-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 0.75rem;
       margin-bottom: 1.1rem;
     }
@@ -174,14 +174,19 @@
       padding: 0.95rem;
     }
     .stat-box .label {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
       margin-bottom: 0.2rem;
     }
     .stat-box .value {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 800;
       color: #111827;
+    }
+    .stat-box .sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
     }
     .stat-box.highlight {
       background: #fffbeb;
@@ -209,6 +214,7 @@
       white-space: nowrap;
     }
     td.num, th.num { text-align: right; white-space: nowrap; }
+    td.sub-num { color: #4b5563; font-size: 0.86rem; }
     tr.total-row td {
       font-weight: 800;
       background: #f9fafb;
@@ -300,23 +306,32 @@
 
     <!-- 최종 회비 정산 -->
     <div class="card actual-card">
-      <h2>💰 모임통장(‘부자클럽’) 최종 정산 및 환급 내역</h2>
+      <h2>💰 모임통장(‘부자클럽’) 최종 정산 및 1인당 지출·환급 내역</h2>
       <div class="summary-grid">
         <div class="stat-box">
-          <div class="label">총 모금 원금 (1인 60만 원)</div>
+          <div class="label">총 모금 원금</div>
           <div class="value">2,400,000원</div>
+          <div class="sub">1인당 600,000원</div>
         </div>
         <div class="stat-box">
           <div class="label">총 지출 합계 (16건)</div>
           <div class="value">1,978,060원</div>
+          <div class="sub">팀당 989,030원</div>
         </div>
         <div class="stat-box">
-          <div class="label">정산 대상 잔액 (이자 60원 반영)</div>
+          <div class="label">1인당 실제 지출액</div>
+          <div class="value">494,515원</div>
+          <div class="sub">총 지출 ÷ 4인</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">정산 대상 최종 잔액</div>
           <div class="value">422,000원</div>
+          <div class="sub">원금 421,940 + 이자 60원</div>
         </div>
         <div class="stat-box highlight">
-          <div class="label">1인 균등 환급액 (감사비 제외 후)</div>
+          <div class="label">1인 균등 환급액</div>
           <div class="value">93,000원</div>
+          <div class="sub">운전 감사비 5만 원 제외 후</div>
         </div>
       </div>
 
@@ -365,29 +380,31 @@
               <th>날짜</th>
               <th>사용처</th>
               <th>상세 내역</th>
-              <th class="num">금액</th>
+              <th class="num">총 지출액</th>
+              <th class="num">1인당 금액</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>11/28(토)</td><td>목포 근대역사관</td><td>대인 4인 입장권 (2,000원 × 4)</td><td class="num">8,000원</td></tr>
-            <tr><td>11/28(토)</td><td>장터식당</td><td>꽃게살비빔밥, 병어초무침, 막걸리 등</td><td class="num">107,000원</td></tr>
-            <tr><td>11/28(토)</td><td>아성다이소</td><td>숙소 청소용품 및 생필품</td><td class="num">6,000원</td></tr>
-            <tr><td>11/28(토)</td><td>커피창고로</td><td>에그타르트 포장</td><td class="num">24,000원</td></tr>
-            <tr><td>11/28(토)</td><td>정미옥</td><td>광주식 불고기, 고등어구이 저녁 식사</td><td class="num">74,000원</td></tr>
-            <tr><td>11/28(토)</td><td>카카오택시</td><td>하당 → 남악 기숙사 이동 (2,000 + 7,900)</td><td class="num">9,900원</td></tr>
-            <tr><td>11/28(토)</td><td>지엠마트 남악점</td><td>맥주, 생수, 쓰레기봉투</td><td class="num">32,220원</td></tr>
-            <tr><td>11/29(일)</td><td>장수옥설렁탕</td><td>수육, 소주 1병, 갈비탕 2개</td><td class="num">71,000원</td></tr>
-            <tr><td>11/29(일)</td><td>무안CC (1일차)</td><td>서코스 A→B 라운드 비용</td><td class="num">660,000원</td></tr>
-            <tr><td>11/29(일)</td><td>갈비메이트</td><td>차돌박이·생갈비·갈비살 + 주류(2,400원)</td><td class="num">182,400원</td></tr>
-            <tr><td>11/29(일)</td><td>CU 남악점</td><td>맥주, 사발면 등 야식</td><td class="num">45,540원</td></tr>
-            <tr><td>11/30(월)</td><td>무안CC 조식</td><td>미역국, 청국장, 우거지탕, 막걸리</td><td class="num">53,000원</td></tr>
-            <tr><td>11/30(월)</td><td>무안CC (2일차)</td><td>남코스 B→A 라운드 비용</td><td class="num">460,000원</td></tr>
-            <tr><td>11/30(월)</td><td>무안CC 커피</td><td>라운드 중 커피</td><td class="num">18,000원</td></tr>
-            <tr><td>11/30(월)</td><td>무안갯벌낙지 8호점</td><td>장어탕(아나고) 1kg, 낙지볶음(소), 맥주</td><td class="num">137,000원</td></tr>
-            <tr><td>11/30(월)</td><td>해촌</td><td>바지락죽, 연포탕, 바지락낙지초무침</td><td class="num">90,000원</td></tr>
+            <tr><td>11/28(토)</td><td>목포 근대역사관</td><td>대인 4인 입장권 (2,000원 × 4)</td><td class="num">8,000원</td><td class="num sub-num">2,000원</td></tr>
+            <tr><td>11/28(토)</td><td>장터식당</td><td>꽃게살비빔밥, 병어초무침, 막걸리 등</td><td class="num">107,000원</td><td class="num sub-num">26,750원</td></tr>
+            <tr><td>11/28(토)</td><td>아성다이소</td><td>숙소 청소용품 및 생필품</td><td class="num">6,000원</td><td class="num sub-num">1,500원</td></tr>
+            <tr><td>11/28(토)</td><td>커피창고로</td><td>에그타르트 포장</td><td class="num">24,000원</td><td class="num sub-num">6,000원</td></tr>
+            <tr><td>11/28(토)</td><td>정미옥</td><td>광주식 불고기, 고등어구이 저녁 식사</td><td class="num">74,000원</td><td class="num sub-num">18,500원</td></tr>
+            <tr><td>11/28(토)</td><td>카카오택시</td><td>하당 → 남악 기숙사 이동 (2,000 + 7,900)</td><td class="num">9,900원</td><td class="num sub-num">2,475원</td></tr>
+            <tr><td>11/28(토)</td><td>지엠마트 남악점</td><td>맥주, 생수, 쓰레기봉투</td><td class="num">32,220원</td><td class="num sub-num">8,055원</td></tr>
+            <tr><td>11/29(일)</td><td>장수옥설렁탕</td><td>수육, 소주 1병, 갈비탕 2개</td><td class="num">71,000원</td><td class="num sub-num">17,750원</td></tr>
+            <tr><td>11/29(일)</td><td>무안CC (1일차)</td><td>서코스 A→B 라운드 비용</td><td class="num">660,000원</td><td class="num sub-num">165,000원</td></tr>
+            <tr><td>11/29(일)</td><td>갈비메이트</td><td>차돌박이·생갈비·갈비살 + 주류(2,400원)</td><td class="num">182,400원</td><td class="num sub-num">45,600원</td></tr>
+            <tr><td>11/29(일)</td><td>CU 남악점</td><td>맥주, 사발면 등 야식</td><td class="num">45,540원</td><td class="num sub-num">11,385원</td></tr>
+            <tr><td>11/30(월)</td><td>무안CC 조식</td><td>미역국, 청국장, 우거지탕, 막걸리</td><td class="num">53,000원</td><td class="num sub-num">13,250원</td></tr>
+            <tr><td>11/30(월)</td><td>무안CC (2일차)</td><td>남코스 B→A 라운드 비용</td><td class="num">460,000원</td><td class="num sub-num">115,000원</td></tr>
+            <tr><td>11/30(월)</td><td>무안CC 커피</td><td>라운드 중 커피</td><td class="num">18,000원</td><td class="num sub-num">4,500원</td></tr>
+            <tr><td>11/30(월)</td><td>무안갯벌낙지 8호점</td><td>장어탕(아나고) 1kg, 낙지볶음(소), 맥주</td><td class="num">137,000원</td><td class="num sub-num">34,250원</td></tr>
+            <tr><td>11/30(월)</td><td>해촌</td><td>바지락죽, 연포탕, 바지락낙지초무침</td><td class="num">90,000원</td><td class="num sub-num">22,500원</td></tr>
             <tr class="total-row">
               <td colspan="3">총 지출 합계 (16건)</td>
               <td class="num">1,978,060원</td>
+              <td class="num">494,515원</td>
             </tr>
           </tbody>
         </table>
@@ -541,7 +558,7 @@
             <tr>
               <td><strong>총 예산 및 정산</strong></td>
               <td>총 모금액 2,400,000원 예산 편성</td>
-              <td>총 지출 <strong>1,978,060원</strong> / 잔액 <strong>422,000원</strong> (감사비 5만 원 + 1인당 <strong>93,000원</strong> 환급)</td>
+              <td>총 지출 <strong>1,978,060원</strong> (1인당 <strong>494,515원</strong>) / 잔액 <strong>422,000원</strong> (감사비 5만 원 + 1인 <strong>93,000원</strong> 환급)</td>
               <td><span class="pill pill-same">알뜰 정산</span></td>
             </tr>
           </tbody>
