@@ -1,784 +1,571 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>2026 무안CC 4인 골프 투어 최종 확정 일정표</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 무안CC 남도 골프 투어 | 계획 vs 실행 결산</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@500;700;800;900&display=swap');
-    body { 
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif; 
-      -webkit-tap-highlight-color: transparent;
-      font-size: 18px;
-      line-height: 1.6;
+    :root {
+      --primary: #1b4332;
+      --primary-light: #2d6a4f;
+      --accent: #d97706;
+      --bg: #f4f6f5;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --plan-bg: #eef6f2;
+      --actual-bg: #fffbeb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      padding: 2.2rem 1.25rem 1.8rem;
+      text-align: center;
+    }
+    header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      margin-bottom: 0.6rem;
+      letter-spacing: 0.03em;
+    }
+    header h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 0.35rem;
+    }
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3.5rem;
+    }
+
+    /* 탭 네비게이션 */
+    .tab-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      background: #e5e9e7;
+      padding: 0.4rem;
+      border-radius: 14px;
+      margin-bottom: 1.5rem;
+      position: sticky;
+      top: 0.6rem;
+      z-index: 20;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 0.75rem 0.5rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .tab-btn[data-tab="actual"].active {
+      color: #b45309;
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 1.4rem;
+      margin-bottom: 1.25rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .card h2 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .card.actual-card h2 { color: #92400e; }
+
+    .day-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      background: var(--plan-bg);
+      color: var(--primary);
+      margin-bottom: 0.45rem;
+    }
+    .actual-tag {
+      background: var(--actual-bg);
+      color: #b45309;
+    }
+
+    .timeline {
+      list-style: none;
+      border-left: 2px solid #d1d5db;
+      margin-left: 0.5rem;
+      padding-left: 1.1rem;
+    }
+    .timeline li {
+      position: relative;
+      margin-bottom: 0.85rem;
+    }
+    .timeline li:last-child { margin-bottom: 0; }
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      left: -1.42rem;
+      top: 0.48rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary-light);
+    }
+    .actual-card .timeline li::before { background: var(--accent); }
+    .time-label {
+      font-weight: 700;
+      color: #111827;
+      margin-right: 0.35rem;
+    }
+
+    /* 정산 요약 박스 */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+    }
+    .stat-box {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.95rem;
+    }
+    .stat-box .label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+    .stat-box .value {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #111827;
+    }
+    .stat-box.highlight {
+      background: #fffbeb;
+      border-color: #fcd34d;
+    }
+    .stat-box.highlight .value { color: #b45309; }
+
+    /* 테이블 */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 0.7rem 0.65rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f3f4f6;
+      font-weight: 700;
+      color: #374151;
+      white-space: nowrap;
+    }
+    td.num, th.num { text-align: right; white-space: nowrap; }
+    tr.total-row td {
+      font-weight: 800;
+      background: #f9fafb;
+      border-top: 2px solid #d1d5db;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+    }
+    .pill-plan { background: #e0f2fe; color: #0369a1; }
+    .pill-actual { background: #fef3c7; color: #b45309; }
+    .pill-same { background: #dcfce7; color: #15803d; }
+
+    .diary-p {
+      margin-bottom: 0.75rem;
+      color: #374151;
+      font-size: 0.95rem;
+    }
+    .diary-p:last-child { margin-bottom: 0; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.83rem;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.35rem; }
+      .tab-btn { font-size: 0.85rem; padding: 0.65rem 0.3rem; }
+      .card { padding: 1.1rem; }
     }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-900 pb-36">
+<body>
 
-  <!-- 상단 헤더 -->
-  <header class="sticky top-0 z-30 bg-emerald-800 text-white shadow-xl px-5 py-4">
-    <div class="max-w-xl mx-auto flex items-center justify-between">
-      <div>
-        <div class="text-sm text-emerald-200 font-bold mb-0.5">
-          ⛳ 성호·은남 & 형진·용미 4인 남도 투어
-        </div>
-        <h1 class="text-2xl font-black tracking-tight">무안CC 36홀 확정 일정표</h1>
-      </div>
-      <span class="text-sm bg-emerald-600 border border-emerald-300 px-3 py-1 rounded-full font-black">
-        예약 완료
-      </span>
+<header>
+  <div class="badge">2026.11.27(금) ~ 11.30(월) · 남악 & 무안CC</div>
+  <h1>⛳ 무안CC 남도 골프 투어 아카이브</h1>
+  <p>성호 · 은남 · 형진 · 용미 | 사전 계획부터 실제 여정·최종 회비 정산까지</p>
+</header>
+
+<div class="container">
+  <!-- 탭 버튼 -->
+  <nav class="tab-nav" role="tablist">
+    <button class="tab-btn active" data-tab="actual" onclick="switchTab('actual')">📖 실제 여정 · 결산</button>
+    <button class="tab-btn" data-tab="plan" onclick="switchTab('plan')">📋 사전 계획 (원안)</button>
+    <button class="tab-btn" data-tab="compare" onclick="switchTab('compare')">⚖️ 계획 vs 실행 비교</button>
+  </nav>
+
+  <!-- TAB 1: 실제 실행 내용 및 최종 정산 -->
+  <section id="tab-actual" class="tab-panel active">
+    <div class="card actual-card">
+      <span class="day-tag actual-tag">합류 1일차 · 2026.11.28(토)</span>
+      <h2>🌧️ 빗속의 원도심 미식과 돔페리뇽의 밤</h2>
+      <p class="diary-p">
+        <strong>[오후]</strong> 당초 예정했던 목포 해상케이블카와 고하도·유달산 코스는 <strong>강풍에 의한 운행 취소</strong>로 아쉽게 발길을 돌려야 했지만, 대신 원도심 역사와 미식 코스로 알차게 방향을 틀었다. 오후 1시경 목포 근대역사관 2관과 장터식당 인근에 각각 주차를 마치고 4인이 반갑게 합류했다. 쏟아지는 비 속에 장터식당 대기 22팀을 걸어두고, 인근 남도아리랑(단체 예약으로 패스)을 거쳐 <strong>목포 근대역사관 1관(8,000원)</strong>을 먼저 관람했다. 대기 순번이 줄어들어 형진이네가 사 온 쫀드기로 입가심을 한 뒤 <strong>장터식당(107,000원)</strong>에 입장해 꽃게살 비빔밥, 꽃게탕, 병어초무침에 막걸리까지 남도의 맛을 제대로 즐겼다. 식사 후 형진·용미 부부는 <strong>커피창고로(24,000원)</strong>에서 에그타르트를 포장해 숙소로 먼저 복귀했고, 성호·은남 팀은 근대역사관 2관을 마저 둘러본 뒤 <strong>다이소(6,000원)</strong>에서 청소용품·생필품을 챙겨 숙소로 들어왔다.
+      </p>
+      <p class="diary-p">
+        <strong>[저녁 & 밤]</strong> 원래는 하당먹거리에서 산낙지를 먹으려 했으나 궂은 날씨에 택시 호출이 잡히지 않아 근처 갈비당으로 이동했다가 웨이팅이 길어 버스를 타고 하당으로 이동하기로 결정했다. 버스를 기다리며 탑텐에서 은남이는 바지, 형진이네는 편히 입을 옷가지를 장만한 뒤 <strong>정미옥(74,000원)</strong>에서 광주식 불고기와 고등어구이로 저녁을 먹었다. <strong>택시(9,900원)</strong>를 타고 복귀하며 <strong>지엠마트 남악점(32,220원)</strong>에서 맥주·생수·쓰레기봉투를 구입했고, 숙소에서 <strong>성호 찬조 돔페리뇽 샴페인</strong>과 성심당 <strong>홍시롤케이크</strong>, 용미의 시원한 맥주와 함께 첫날 밤 이야기꽃을 피웠다.
+      </p>
     </div>
-  </header>
 
-  <!-- 메인 본문 -->
-  <main class="max-w-xl mx-auto px-4 pt-5 space-y-6">
-
-    <!-- 티오프 예약 확정 & 경비 요약 카드 -->
-    <section class="bg-white rounded-3xl p-6 shadow-md border-2 border-emerald-600 space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <span class="text-base font-black text-emerald-900 bg-emerald-50 border border-emerald-200 px-3.5 py-1 rounded-xl">
-          <i class="fa-solid fa-calendar-check text-emerald-600 mr-1.5"></i> 무안CC 공식 예약 내역
-        </span>
-        <span class="text-xs font-bold text-slate-500">18홀 셀프 (노캐디)</span>
-      </div>
-
-      <div class="space-y-3">
-        <!-- 1차 티오프 -->
-        <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4 flex items-center justify-between">
-          <div>
-            <span class="text-xs font-black text-emerald-800 bg-emerald-200 px-2 py-0.5 rounded-md">1차 라운드 (일)</span>
-            <div class="text-xl font-black text-slate-900 mt-1">11월 29일 (일) 11:54</div>
-            <div class="text-sm text-slate-600 font-bold">서A ➔ 서B 코스 (18홀 셀프)</div>
-          </div>
-          <div class="text-right">
-            <span class="text-xs text-emerald-700 font-extrabold">1인 165,000원</span>
-            <div class="text-xs font-bold text-slate-500">그린피 14만+카트 2.5만</div>
-          </div>
-        </div>
-
-        <!-- 2차 티오프 -->
-        <div class="bg-blue-50/80 border border-blue-200 rounded-2xl p-4 flex items-center justify-between">
-          <div>
-            <span class="text-xs font-black text-blue-800 bg-blue-200 px-2 py-0.5 rounded-md">2차 라운드 (월)</span>
-            <div class="text-xl font-black text-slate-900 mt-1">11월 30일 (월) 08:37</div>
-            <div class="text-sm text-slate-600 font-bold">남B ➔ 남A 코스 (18홀 셀프)</div>
-          </div>
-          <div class="text-right">
-            <span class="text-xs text-blue-700 font-extrabold">1인 115,000원</span>
-            <div class="text-xs font-bold text-slate-500">그린피 9만+카트 2.5만</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 최종 확정 경비 요약 -->
-      <div class="bg-slate-900 text-white rounded-2xl p-4 space-y-2 shadow-inner">
-        <div class="flex justify-between items-center text-sm text-slate-300">
-          <span>일요일 골프 (그린피 14만 + 카트비 2.5만)</span>
-          <span class="font-bold text-slate-100">165,000원</span>
-        </div>
-        <div class="flex justify-between items-center text-sm text-slate-300">
-          <span>월요일 골프 (그린피 9만 + 카트비 2.5만)</span>
-          <span class="font-bold text-slate-100">115,000원</span>
-        </div>
-        <div class="flex justify-between items-center text-sm text-slate-300">
-          <span>숙박비 (남악 모아엘가 2차 기숙사 연박)</span>
-          <span class="font-bold text-emerald-400">0원 (찬스)</span>
-        </div>
-        <div class="flex justify-between items-center text-sm text-slate-300">
-          <span>공용 경비 (식사 7끼+주류+그늘집+케이블카+택시·예비비)</span>
-          <span class="font-bold text-amber-300">320,000원</span>
-        </div>
-        <div class="border-t border-slate-700 pt-2 flex justify-between items-end">
-          <div>
-            <div class="text-xs text-emerald-400 font-extrabold">1인 최종 확정 회비</div>
-            <div class="text-2xl font-black text-white">600,000원</div>
-          </div>
-          <div class="text-right">
-            <div class="text-xs text-slate-400">팀 2인 기준 합계</div>
-            <div class="text-lg font-black text-amber-300">1,200,000원</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 실시간 자동 연동 목포·무안 날씨 & 골프지수·복장 가이드 -->
-    <section class="bg-white rounded-3xl p-6 shadow-md border-2 border-sky-500 space-y-4">
-      <div class="flex items-start justify-between border-b border-slate-100 pb-3">
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="relative flex h-3 w-3">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-3 w-3 bg-sky-600"></span>
-            </span>
-            <h2 class="text-xl font-black text-slate-900">목포·무안 실시간 날씨 & 골프지수</h2>
-          </div>
-          <p id="weather-status-text" class="text-xs text-sky-700 font-bold mt-1">
-            <i class="fa-solid fa-rotate fa-spin mr-1"></i> 조회 시점 최신 기상 데이터 자동 불러오는 중...
-          </p>
-        </div>
-        <button onclick="fetchLiveWeather(true)" class="text-xs font-black bg-sky-50 text-sky-800 border border-sky-200 px-3 py-1.5 rounded-xl hover:bg-sky-100 active:scale-95 transition">
-          <i class="fa-solid fa-arrows-rotate mr-1"></i>새로고침
-        </button>
-      </div>
-
-      <!-- 전 일정 (11/27~11/30) 목포·무안 4일 요약 그리드 -->
-      <div>
-        <div class="text-xs font-black text-slate-500 mb-2 flex items-center justify-between">
-          <span>📍 전 일정 목포·무안 권역 예보 (11/27~30)</span>
-          <span>최저 / 최고 · 풍속</span>
-        </div>
-        <div id="daily-weather-grid" class="grid grid-cols-2 gap-2.5">
-          <!-- JS로 실시간 렌더링 -->
-        </div>
-      </div>
-
-      <!-- 골프 라운드일 전용 무안CC 골프지수 & 시간대별 상세 -->
-      <div class="space-y-3 pt-1">
-        <div class="text-xs font-black text-slate-500 flex items-center justify-between">
-          <span>⛳ 무안CC 라운드 시간대별 골프지수 (웨더아이 기준 산출)</span>
-          <span>100점 만점</span>
-        </div>
-
-        <!-- 1차 라운드 카드 -->
-        <div id="golf-card-sun" class="bg-emerald-50/90 border-2 border-emerald-400 rounded-2xl p-4 space-y-2.5">
-          <!-- JS로 실시간 렌더링 -->
-        </div>
-
-        <!-- 2차 라운드 카드 -->
-        <div id="golf-card-mon" class="bg-blue-50/90 border-2 border-blue-400 rounded-2xl p-4 space-y-2.5">
-          <!-- JS로 실시간 렌더링 -->
-        </div>
-      </div>
-
-      <!-- 기상 데이터 연동 맞춤형 골프 복장 추천 -->
-      <div class="bg-slate-900 text-white rounded-2xl p-4 space-y-3">
-        <div class="flex items-center justify-between border-b border-slate-700 pb-2">
-          <div class="flex items-center gap-2 text-sm font-black text-sky-300">
-            <i class="fa-solid fa-shirt"></i> 기온·풍속 연동 추천 골프 복장
-          </div>
-          <span class="text-[11px] text-slate-400 font-bold">자동 분석</span>
-        </div>
-
-        <div id="outfit-recommendation-box" class="space-y-2.5 text-sm">
-          <!-- JS로 기온에 맞춰 동적 추천 -->
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800">
-          <a href="https://www.weatheri.co.kr/leisure/leisure04.php?gid=LS04070650" target="_blank" rel="noopener" class="text-xs font-bold bg-sky-700 hover:bg-sky-600 text-white px-3 py-1.5 rounded-lg transition">
-            ⛳ 웨더아이 골프날씨 (전남 ➔ 무안CC 선택)
-          </a>
-          <a href="https://www.weather.go.kr/w/index.do#dong/4684031000" target="_blank" rel="noopener" class="text-xs font-bold bg-slate-700 hover:bg-slate-600 text-slate-200 px-3 py-1.5 rounded-lg transition">
-            🇰🇷 기상청 망운면 예보
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 일자별 상세 타임테이블 -->
-    <section class="space-y-4">
-      <div class="text-lg font-black text-slate-900 flex items-center gap-2">
-        <i class="fa-solid fa-route text-emerald-700"></i> 투어 전체 세부 스케줄
-      </div>
-
-      <!-- 0일차 (금) -->
-      <div class="bg-white rounded-3xl p-6 shadow-sm border-2 border-indigo-200 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <span class="bg-indigo-100 text-indigo-900 text-sm font-black px-3 py-1 rounded-lg">0일차 : 11/27(금)</span>
-          <span class="text-xs font-bold text-indigo-700">1팀(성호·은남) 연차 출발</span>
-        </div>
-        <h3 class="text-xl font-black text-slate-900">1팀 선발대 출발</h3>
-        <ul class="text-base text-slate-700 space-y-2 pt-1 leading-relaxed">
-          <li>• <strong>06:00</strong> 과천 지식정보타운 근처 은남 집 픽업 및 대전 출발</li>
-          <li>• <strong>08:10~08:30</strong> 대전 <strong>&lt;성심당&gt;</strong> 본점 도착 (성심당 문화원 주차)</li>
-          <li>• <strong>08:30~10:30</strong> 브런치(1시간 30분) + 케이크·빵 쇼핑(30분)<br>
-            <span class="text-sm text-indigo-800 font-bold pl-4">↳ 영학용 케이크 1, 규연 팀장용 케이크 1, 샴페인용 케이크 1, 간식 빵</span>
-          </li>
-          <li>• <strong>10:30~12:30</strong> 대전 출발 ➔ <strong>전북 부안 &lt;내소사&gt;</strong> 도착</li>
-          <li>• <strong>12:30~14:00</strong> 내소사 전나무 숲길 산책 및 소원초 켜고 참배·휴식</li>
-          <li>• <strong>14:00~15:45</strong> <strong>광주 영학 댁</strong> 이동 및 감사 케이크 전달</li>
-          <li>• <strong>15:45~17:30</strong> <strong>무안 남악 규연 팀장 댁</strong> 이동 및 감사 케이크 전달</li>
-          <li>• <strong>17:45</strong> <strong>남악 모아엘가2차 204동 1101호</strong> 주차 및 파티 케이크 냉장 보관</li>
-          <li>• <strong>18:30~21:30</strong> 도보권 로컬 맛집 저녁 반주 ➔ 기숙사 가벼운 청소 후 취침</li>
-        </ul>
-      </div>
-
-      <!-- 1일차 (토) -->
-      <div class="bg-white rounded-3xl p-6 shadow-sm border-2 border-amber-300 space-y-3">
-        <div class="flex items-center justify-between">
-          <span class="bg-amber-100 text-amber-900 text-sm font-black px-3 py-1 rounded-lg">1일차 : 11/28(토)</span>
-          <span class="text-xs font-bold text-amber-800">꽃게살 비빔밥 & 케이블카 & 하당 만찬</span>
-        </div>
-        <h3 class="text-xl font-black text-slate-900">꽃게살 비빔밥 ➔ 케이블카 ➔ 하당 만찬 ➔ 샴페인 파티</h3>
-        
-        <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 text-sm text-slate-700 space-y-1">
-          <div class="font-black text-slate-900">🚗 2팀(형진·용미) 이동:</div>
-          <div>• <strong>07:00</strong> 서울 출발 ➔ 서해안고속도로 주행 ➔ <strong>12:30~13:00</strong> 목포 도착 후 합류</div>
-        </div>
-
-        <ul class="text-base text-slate-700 space-y-2 pt-1 leading-relaxed">
-          <li>• <strong>13:00</strong> <strong>[점심 겸 4인 합류] 목포 &lt;너구리식당&gt; 또는 &lt;장터식당 하당점&gt;</strong><br>
-            <span class="text-sm text-amber-900 font-bold pl-4">↳ 살만 발라내어 김·콩나물과 비벼 먹는 목포 명물 꽃게살 비빔밥!</span>
-          </li>
-          <li>• <strong>14:15~16:15</strong> <strong>[목포 해상케이블카]</strong> 북항 ➔ 고하도 바다 산책 ➔ 유달산 정상 조망</li>
-          <li>• <strong>16:30</strong> 목포 명물 <strong>&lt;커피창고로&gt;</strong> 본점 인생 에그타르트 포장 (인근 CLB·코롬방 빵 추가 가능)</li>
-          <li>• <strong>17:30</strong> <strong>남악 기숙사 전원 차 주차 완료</strong> (음주 대비 차량 주차 후 택시 이동)</li>
-          <li>• <strong>18:30</strong> <strong>[저녁 만찬] 택시 이동 ➔ 목포 하당(평화광장 인근) 맛집 만찬 & 반주</strong><br>
-            <span class="text-sm text-amber-900 font-bold pl-4">↳ 후보: &lt;포미아구찜 평화광장점&gt;(순살 아구찜), &lt;하당먹거리&gt;(육회·전복 탕탕이), &lt;해촌&gt;(바지락초무침)</span>
-          </li>
-          <li>• <strong>21:00</strong> 기숙사 복귀 후 <strong>샴페인 + 성심당 케이크 & 에그타르트 파티!</strong><br>
-            <span class="text-sm text-slate-500 pl-4 font-bold">↳ 파티 후 일요일 아침 출발을 위해 골프백/짐 사전 정리 후 취침</span>
-          </li>
-        </ul>
-      </div>
-
-      <!-- 2일차 (일) -->
-      <div class="bg-white rounded-3xl p-6 shadow-sm border-2 border-emerald-300 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <span class="bg-emerald-100 text-emerald-900 text-sm font-black px-3 py-1 rounded-lg">2일차 : 11/29(일)</span>
-          <span class="text-xs font-bold text-emerald-700">1차 라운드 (서코스) & 삼호가든/하당</span>
-        </div>
-        <h3 class="text-xl font-black text-slate-900">맑은 아침국밥 ➔ 가는길 점심 ➔ 11:54 라운드 ➔ 저녁만찬</h3>
-        <ul class="text-base text-slate-700 space-y-2 pt-1 leading-relaxed">
-          <li>• <strong>08:40~09:20</strong> <strong>[아침 해장]</strong> 기숙사 인근 맑은 콩나물국밥·해장국 (&lt;현대옥 목포남악점&gt; 등)</li>
-          <li>• <strong>10:15</strong> 기숙사 출발 ➔ 무안CC 이동 (약 25~30분 소요)</li>
-          <li>• <strong>10:50~11:30</strong> <strong>[이른 점심]</strong> 무안CC 가는 길(청계면 일대 로컬 백반/찌개 맛집) 또는 클럽하우스 간편식</li>
-          <li>• <strong>11:54 티오프</strong> <strong>무안CC 서A-서B 18홀 셀프 라운드</strong> (165,000원/1인)<br><span id="schedule-sun-weather" class="text-sm text-emerald-700 font-bold">*상단 실시간 골프지수 및 낮 기온에 맞춘 레이어링 복장 참고!</span></li>
-          <li>• <strong>16:40</strong> 라운드 종료 및 개운하게 사우나 샤워</li>
-          <li>• <strong>17:30</strong> <strong>[저녁 만찬] 영암 &lt;삼호가든&gt;(낙지초무침·연포탕) 또는 목포 하당 맛집</strong><br>
-            <span class="text-sm text-slate-500 pl-4 font-bold">↳ 하당 선택 시 기숙사 주차 후 택시로 이동하여 편안하게 반주</span>
-          </li>
-          <li>• <strong>20:00</strong> 남악 기숙사 복귀 후 휴식 및 담소 (연박 숙박비 0원)</li>
-        </ul>
-      </div>
-
-      <!-- 3일차 (월) -->
-      <div class="bg-white rounded-3xl p-6 shadow-sm border-2 border-blue-300 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <span class="bg-blue-100 text-blue-900 text-sm font-black px-3 py-1 rounded-lg">3일차 : 11/30(월)</span>
-          <span class="text-xs font-bold text-slate-500">2차 라운드 ➔ 갯벌낙지직판장 ➔ 귀경</span>
-        </div>
-        <h3 class="text-xl font-black text-slate-900">08:37 남B코스 라운드 ➔ 뻘낙지직판장 점심 ➔ 귀가</h3>
-        <ul class="text-base text-slate-700 space-y-2 pt-1 leading-relaxed">
-          <li>• <strong>07:15</strong> 기숙사 최종 정리/체크아웃 후 무안CC 이동 (가는 길 간단한 아침 식사)</li>
-          <li>• <strong>08:37 티오프</strong> <strong>무안CC 남B-남A 18홀 셀프 라운드</strong> (115,000원/1인)<br><span id="schedule-mon-weather" class="text-sm text-blue-700 font-bold">*상단 실시간 골프지수 및 아침 체감온도에 맞춘 방한 복장 참고!</span></li>
-          <li>• <strong>13:10</strong> 라운드 종료 및 개운하게 사우나 샤워</li>
-          <li>• <strong>13:30~14:30</strong> <strong>[상경 전 보양 점심] &lt;무안 갯벌낙지직판장&gt;</strong> (무안CC 인근 망운면)<br>
-            <span class="text-sm text-blue-800 font-bold pl-4">↳ 서울 출발 전 싱싱한 산낙지 탕탕이·연포탕·낙지호롱이로 투어 피날레 식사!</span>
-          </li>
-          <li>• <strong>14:30</strong> 상경 출발 (차량 2대 각자 이동)</li>
-          <li>• <strong>16:30~17:30</strong> <strong>서산 &lt;해미읍성&gt;</strong> 평지 성곽길 잔디밭 가벼운 산책 및 휴식</li>
-          <li>• <strong>19:00</strong> 서해안선 정체 시 당진/서평택 인근 맛집 저녁 식사</li>
-          <li>• <strong>21:00</strong> 각자 자택 안전 복귀 및 투어 종료</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 목포·무안 추천 맛집 & 가볼만한 곳 가이드 -->
-    <section class="bg-white rounded-3xl p-6 shadow-md border-2 border-amber-400 space-y-4">
-      <div class="border-b border-slate-100 pb-3">
-        <div class="flex items-center gap-2">
-          <i class="fa-solid fa-utensils text-amber-600 text-xl"></i>
-          <h2 class="text-xl font-black text-slate-900">목포·무안 추천 맛집 & 명소 가이드</h2>
-        </div>
-        <p class="text-sm text-slate-500 mt-1">토·일 하당 저녁, 일요일 아침/점심, 간식 및 산책 코스로 활용 가능한 현지 검증 리스트입니다.</p>
-      </div>
-
-      <!-- 카테고리 전환 탭 -->
-      <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1.5 rounded-2xl border border-slate-200">
-        <button onclick="switchGuide('food')" id="btn-guide-food" class="py-2.5 text-sm font-black rounded-xl bg-amber-600 text-white shadow transition">
-          🍽️ 식당·노포
-        </button>
-        <button onclick="switchGuide('cafe')" id="btn-guide-cafe" class="py-2.5 text-sm font-bold rounded-xl bg-transparent text-slate-700 transition">
-          🥐 빵·카페
-        </button>
-        <button onclick="switchGuide('spot')" id="btn-guide-spot" class="py-2.5 text-sm font-bold rounded-xl bg-transparent text-slate-700 transition">
-          🚶 여행·산책
-        </button>
-      </div>
-
-      <!-- 1) 식당·노포 리스트 -->
-      <div id="guide-food" class="space-y-3">
-        <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-3.5 text-sm text-amber-900 font-bold">
-          💡 토요 점심(꽃게살): <span class="underline">너구리식당</span>, <span class="underline">장터 하당점</span><br>
-          💡 토·일 하당 저녁 추천: <span class="underline">포미아구찜</span>, <span class="underline">하당먹거리</span>, <span class="underline">해촌</span>, <span class="underline">영란횟집</span>
-        </div>
-
-        <div class="divide-y divide-slate-100 text-base">
-          <div class="py-3">
-            <div class="flex items-center justify-between">
-              <span class="font-black text-slate-900">1. 너구리식당 & 장터 하당점</span>
-              <span class="text-xs font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded">꽃게살 비빔밥 (토요점심)</span>
-            </div>
-            <p class="text-sm text-slate-600 mt-1">손에 묻지 않게 게살만 발라 단짠·매콤하게 양념한 목포 명물 꽃게살 비빔밥 맛집</p>
-          </div>
-
-          <div class="py-3">
-            <div class="flex items-center justify-between">
-              <span class="font-black text-slate-900">2. 포미아구찜 평화광장점</span>
-              <span class="text-xs font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded">순살 아구찜 (하당저녁)</span>
-            </div>
-            <p class="text-sm text-slate-600 mt-1">뼈를 발라낸 쫄깃한 순살 아구찜(1인 1.7만 원대 가성비)과 시원한 맑은 아구탕·호박죽 제공</p>
-          </div>
-
-          <div class="py-3">
-            <div class="flex items-center justify-between">
-              <span class="font-black text-slate-900">3. 하당먹거리 (하당)</span>
-              <span class="text-xs font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded">육회·전복·낙지 탕탕이</span>
-            </div>
-            <p class="text-sm text-slate-600 mt-1">한우 육회와 전복, 산낙지를 함께 다진 탕탕이와 3년 묵은지·전복장 비빔밥 조합이 뛰어난 노포</p>
-          </div>
-
-          <div class="py-3">
-            <div class="flex items-center justify-between">
-              <span class="font-black text-slate-900">4. 해촌 (하당 평화광장)</span>
-              <span class="text-xs font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded">바지락초무침·바지락전</span>
-            </div>
-            <p class="text-sm text-slate-600 mt-1">20년 전통 바지락 전문점. 과일로 양념한 새콤달콤한 바지락초무침 비빔밥과 바지락국 조합</p>
-          </div>
-
-          <div class="py-3">
-            <div class="flex items-center justify-between">
-              <span class="font-black text-slate-900">5. 현대옥 목포남악점 & 24시전주명가콩나물국밥</span>
-              <span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">일요일 아침 맑은 국밥</span>
-            </div>
-            <p class="text-sm text-slate-600 mt-1">남악 기숙사 인근에서 일요일 아침 식사가 가능한 맑고 시원한 콩나물국밥·황태콩나물국밥 전문점</p>
-          </div>
-
-          <div class="py-3">
-            <div class="flex items-center justify-between">
-              <span class="font-black text-slate-900">6. 영란횟집 & 만선식당</span>
-              <span class="text-xs font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded">민어코스 · 우럭탕</span>
-            </div>
-            <p class="text-sm text-slate-600 mt-1"><strong>영란횟집</strong>(56년 전통 민어회·부레·민어전 코스), <strong>만선식당</strong>(시원한 우럭탕·밴댕이회 무침)</p>
-          </div>
-
-          <div class="py-3">
-            <div class="flex items-center justify-between">
-              <span class="font-black text-slate-900">7. 섬마을식당 / 유달콩물 / 중화루</span>
-              <span class="text-xs font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded">갈치찌개·콩국수·중깐</span>
-            </div>
-            <p class="text-sm text-slate-600 mt-1"><strong>섬마을식당</strong>(갈치찌개 백반), <strong>유달콩물</strong>(50년 전통 진한 콩국수), <strong>중화루</strong>(78년 전통 다진 짜장면 '중깐')</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- 2) 빵·카페 리스트 -->
-      <div id="guide-cafe" class="space-y-3 hidden">
-        <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-3.5 text-sm text-amber-900 font-bold">
-          💡 토요일 <span class="underline">커피창고로</span> 에그타르트 포장 시 함께 들르기 좋은 명물 빵집!
-        </div>
-
-        <div class="divide-y divide-slate-100 text-base">
-          <div class="py-3">
-            <div class="flex items-center justify-between">
-              <span class="font-black text-slate-900">1. 씨엘비베이커리 (CLB) & 코롬방제과</span>
-              <span class="text-xs font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded">목포역 대표 빵집</span>
-            </div>
-            <p class="text-sm text-slate-600 mt-1">두 곳이 마주 보고 위치. 진하고 쫀득한 <strong>크림치즈바게트는 CLB</strong>, 머스타드 소스와 새우 풍미가 살아있는 <strong>새우바게트는 코롬방제과</strong> 추천</p>
-          </div>
-
-          <div class="py-3">
-            <div class="flex items-center justify-between">
-              <span class="font-black text-slate-900">2. 쑥꿀레</span>
-              <span class="text-xs font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded">전통 떡 디저트</span>
-            </div>
-            <p class="text-sm text-slate-600 mt-1">향긋한 쑥떡에 흰 팥앙금을 뭉쳐 달콤한 조청을 뿌려 먹는 목포 전통 간식</p>
-          </div>
-
-          <div class="py-3">
-            <div class="flex items-center justify-between">
-              <span class="font-black text-slate-900">3. 화신연쇄점 & 명다방</span>
-              <span class="text-xs font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded">근대문화재 카페·레트로 다방</span>
-            </div>
-            <p class="text-sm text-slate-600 mt-1"><strong>화신연쇄점</strong>(1935년 목포 최초 백화점 개조 카페, 화신크림라떼), <strong>명다방</strong>(개항문화거리 감성 다방, 따뜻한 쌍화차)</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3) 여행·산책 리스트 -->
-      <div id="guide-spot" class="space-y-3 hidden">
-        <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3.5 text-sm text-emerald-900 font-bold">
-          💡 해상케이블카·유달산 외에 식후 소화 겸 평지로 걷기 좋은 산책 명소입니다.
-        </div>
-
-        <div class="divide-y divide-slate-100 text-base">
-          <div class="py-3">
-            <div class="flex items-center justify-between">
-              <span class="font-black text-slate-900">1. 목포 근대역사관 (1·2관) & 개항문화거리</span>
-              <span class="text-xs font-bold bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded">실내외 역사 산책</span>
-            </div>
-            <p class="text-sm text-slate-600 mt-1">붉은 벽돌의 옛 일본영사관(1관, 드라마 호텔 델루나 촬영지)과 동양척식주식회사(2관)를 통합권으로 관람하며 유럽풍 거리를 걷는 평지 코스</p>
-          </div>
-
-          <div class="py-3">
-            <div class="flex items-center justify-between">
-              <span class="font-black text-slate-900">2. 서산동 시화골목 (연희네 슈퍼·바보마당)</span>
-              <span class="text-xs font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded">영화 촬영지·바다 전망</span>
-            </div>
-            <p class="text-sm text-slate-600 mt-1">영화 '1987' 촬영지 연희네 슈퍼부터 주민들의 시와 벽화가 어우러진 골목. '바보마당'에서 목포항 바다가 한눈에 내려다보임</p>
-          </div>
-
-          <div class="py-3">
-            <div class="flex items-center justify-between">
-              <span class="font-black text-slate-900">3. 갓바위 해상보행교 (하당 평화광장)</span>
-              <span class="text-xs font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded">평화광장 해안 데크</span>
-            </div>
-            <p class="text-sm text-slate-600 mt-1">평화광장 인근 바다 위 데크길을 따라 천연기념물 갓바위를 가까이서 감상하는 평탄한 산책길</p>
-          </div>
-
-          <div class="py-3">
-            <div class="flex items-center justify-between">
-              <span class="font-black text-slate-900">4. 목포 항구포차거리</span>
-              <span class="text-xs font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded">바다 야장 2차</span>
-            </div>
-            <p class="text-sm text-slate-600 mt-1">삼학도 인근 바다 앞에서 낙지호롱구이·해물삼합에 지역 소주(잎새주)나 순희 막걸리를 곁들이는 포차 거리</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- 하단 고정 카카오톡 복사 바 -->
-  <div class="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-5 py-3.5 shadow-2xl">
-    <div class="max-w-xl mx-auto flex items-center justify-between gap-3">
-      <div class="flex-1 truncate">
-        <div class="text-xs text-slate-500 font-extrabold">11/27~30 무안CC 36홀 확정</div>
-        <div class="text-base font-black text-emerald-800 truncate">1인 60만 원 (골프 28만 + 공용 32만)</div>
-      </div>
-      <button onclick="copyFullSchedule()" class="bg-[#FEE500] hover:bg-[#FADA0A] text-[#191919] font-black text-base px-5 py-3 rounded-2xl shadow flex items-center gap-2 active:scale-95 transition">
-        <i class="fa-solid fa-copy"></i> 확정 일정표 복사
-      </button>
+    <div class="card actual-card">
+      <span class="day-tag actual-tag">합류 2일차 · 2026.11.29(일)</span>
+      <h2>☀️ 아슬아슬한 음주단속과 화창한 서코스 라운드</h2>
+      <p class="diary-p">
+        <strong>[아침 & 점심]</strong> 여유롭게 일어나 <strong>용미 찬조 핸드드립 커피</strong>로 아침을 연 뒤, 형진이 차로 함께 이동해 <strong>장수옥 설렁탕(71,000원)</strong>에서 수육·소주 1병·갈비탕 2그릇을 나눠 먹었다. 이어 <strong>형진이 찬조 스타벅스 에스프레소</strong>를 싣고 무안CC로 향하던 길에 갑자기 음주단속과 마주쳤으나, 소주 '두 잔 같은 한 잔'을 마신 형진이가 무사히 통과하며 안도의 한숨을 내쉬었다.
+      </p>
+      <p class="diary-p">
+        <strong>[라운드 & 저녁]</strong> 카드 한도 관계로 성호 개인 카드로 먼저 라운드 비용(<strong>660,000원</strong>)을 결제한 뒤 <strong>서코스 A→B</strong> 순으로 따뜻하고 화창한 날씨 속에 첫 라운드를 마쳤다. 저녁에는 기숙사 앞 <strong>갈비메이트(182,400원)</strong>에서 차돌박이·생갈비·갈비살에 <strong>소주·맥주 각 2,400원</strong>이라는 초저가 술값에 반해 즐겁게 잔을 기울였고, <strong>CU 남악점(45,540원)</strong>에서 맥주와 사발면 등을 얼굴인식 결제(추후 회비 정산)로 사 와 숙소에서 한잔 더 기울이며 마무리했다.
+      </p>
     </div>
-  </div>
 
-  <script>
-    // 전역 저장용 최신 날씨 요약 문자열 (카톡 복사용)
-    let latestWeatherSummary = {
-      sun: "골프지수 85(매우좋음), 12~14℃",
-      mon: "골프지수 75(좋음), 4~11℃(체감 1~2℃)"
-    };
+    <div class="card actual-card">
+      <span class="day-tag actual-tag">합류 3일차 · 2026.11.30(월)</span>
+      <h2>⛰️ 경치 최고 남코스 B→A, 장어탕·낙지볶음, 그리고 해촌 피날레</h2>
+      <p class="diary-p">
+        <strong>[오전 라운드]</strong> 조금 일찍 서둘러 무안CC에 도착해 클럽하우스에서 미역국·청국장·우거지탕에 모닝 막걸리 한 병(<strong>53,000원</strong>, 라운드 후 결제)으로 속을 채우고, 두 번째 라운드(<strong>460,000원</strong>)와 커피(<strong>18,000원</strong>)를 챙겨 필드에 나섰다. 둘째 날 라운드는 <strong>남코스 B→A 순서</strong>로 진행했는데, 코스로 이동하는 시간이 긴 만큼 탁 트인 경치가 일품이어서 4인 모두가 대만족한 코스였다.
+      </p>
+      <p class="diary-p">
+        <strong>[점심 & 귀가]</strong> 라운드 직후 근처 <strong>무안갯벌낙지 직판장 8호점(137,000원)</strong>에서 장어탕(아나고) 1kg과 낙지볶음(소)에 시원한 맥주를 마시고 숙소로 돌아와 달콤한 낮잠 후 짐 정리와 청소를 마쳤다. 마지막 저녁은 평화광장 앞 <strong>해촌(90,000원)</strong>에서 바지락죽, 연포탕, 바지락 낙지 초무침을 나눠 먹고 바닷가 산책 후 각자 집으로 안전하게 귀가했다.
+      </p>
+    </div>
 
-    // WMO 날씨 코드 -> 아이콘 및 한글 설명 변환
-    function decodeWeatherCode(code) {
-      if (code === 0) return { icon: "☀️", text: "맑음" };
-      if (code === 1 || code === 2) return { icon: "🌤️", text: "구름조금" };
-      if (code === 3) return { icon: "☁️", text: "흐림" };
-      if (code === 45 || code === 48) return { icon: "🌫️", text: "안개" };
-      if (code >= 51 && code <= 67) return { icon: "🌦️", text: "비" };
-      if (code >= 71 && code <= 77) return { icon: "❄️", text: "눈" };
-      if (code >= 80 && code <= 82) return { icon: "🌧️", text: "소나기" };
-      return { icon: "⛅", text: "구름많음" };
-    }
-
-    // 풍향 각도 -> 8방위 한글 변환
-    function degToCompass(deg) {
-      const dirs = ["북", "북동", "동", "남동", "남", "남서", "서", "북서"];
-      return dirs[Math.round(deg / 45) % 8];
-    }
-
-    // 웨더아이 기준 골프지수 산출 (기온, 풍속, 강수확률 기반 100점 만점)
-    function calcGolfIndex(temp, windMs, pop, weatherCode) {
-      let score = 95;
-      // 기온 감점 (최적 15~22도)
-      if (temp < 15) score -= (15 - temp) * 1.6;
-      if (temp > 25) score -= (temp - 25) * 2.0;
-      // 풍속 감점 (3m/s 초과 시)
-      if (windMs > 3) score -= (windMs - 3) * 3.5;
-      // 강수확률 감점
-      if (pop > 20) score -= (pop - 20) * 0.7;
-      if (weatherCode >= 51) score -= 25;
-
-      score = Math.max(30, Math.min(98, Math.round(score)));
-      let label = "보통";
-      if (score >= 85) label = "매우 좋음";
-      else if (score >= 70) label = "좋음";
-      else if (score >= 55) label = "보통·바람주의";
-      else label = "주의";
-      return { score, label };
-    }
-
-    // 기온·체감온도에 따른 자동 복장 추천 생성
-    function getDynamicOutfit(roundType, temp, apparentTemp, windMs) {
-      if (roundType === 'sun') {
-        if (temp >= 15) {
-          return {
-            title: `⛳ 일요일 11:54 티오프 (예상 ${temp}℃ · 체감 ${apparentTemp}℃)`,
-            wear: `얇은 긴팔 기능성 티셔츠 + 경량 조끼 (스윙이 가장 가벼운 날씨)`,
-            tip: `오후 해풍(${windMs}m/s) 대비 가방에 얇은 바람막이 1벌만 휴대`
-          };
-        } else if (temp >= 10) {
-          return {
-            title: `⛳ 일요일 11:54 티오프 (예상 ${temp}℃ · 체감 ${apparentTemp}℃)`,
-            wear: `기능성 이너 + 긴팔 티셔츠 + 니트/플리스 조끼 + <strong>경량 바람막이</strong>`,
-            tip: `전반엔 포근하나 15시 이후 바닷바람(${windMs}m/s)이 불므로 탈착 쉬운 바람막이 필수`
-          };
-        } else {
-          return {
-            title: `⛳ 일요일 11:54 티오프 (예상 ${temp}℃ · 체감 ${apparentTemp}℃)`,
-            wear: `기모 이너 + 니트 스웨터 + 방풍 자켓 + 본딩/기모 팬츠`,
-            tip: `기온이 다소 낮으므로 넥워머와 핫팩을 여분으로 챙겨주세요`
-          };
-        }
-      } else {
-        if (apparentTemp <= 4) {
-          return {
-            title: `⛳ 월요일 08:37 티오프 (예상 ${temp}℃ · 아침 체감 ${apparentTemp}℃)`,
-            wear: `<strong>기모 발열 이너</strong> + 목폴라/니트 + <strong>경량 패딩 조끼(또는 방풍 스웨터)</strong> + 기모 팬츠`,
-            tip: `<strong>넥워머·귀마개(비니)·양손 방한장갑·핫팩 2개</strong> 필수 (전반 9홀 체온 유지 핵심)`
-          };
-        } else {
-          return {
-            title: `⛳ 월요일 08:37 티오프 (예상 ${temp}℃ · 아침 체감 ${apparentTemp}℃)`,
-            wear: `발열 이너 + 긴팔 폴라티 + 방풍 니트/경량 패딩 조끼 + 본딩 팬츠`,
-            tip: `이른 아침 이슬·찬바람 대비 넥워머와 손난로 준비 권장`
-          };
-        }
-      }
-    }
-
-    // 실시간 기상 데이터 연동 함수 (무안CC 좌표: 34.991, 126.382)
-    async function fetchLiveWeather(isManual = false) {
-      const statusEl = document.getElementById('weather-status-text');
-      if (isManual) {
-        statusEl.innerHTML = `<i class="fa-solid fa-rotate fa-spin mr-1"></i> 최신 기상 데이터 다시 불러오는 중...`;
-      }
-
-      // 기본 기준 데이터 (API 응답 지연 또는 16일 이상 먼 시점 조회 시 안전 폴백)
-      let daysData = [
-        { date: "2026-11-27", label: "11/27(금) 선발대", badgeBg: "bg-indigo-100 text-indigo-800", min: 4, max: 12, wind: 3.5, pop: 10, code: 1 },
-        { date: "2026-11-28", label: "11/28(토) 목포관광", badgeBg: "bg-amber-100 text-amber-800", min: 3, max: 13, wind: 2.8, pop: 0, code: 0 },
-        { date: "2026-11-29", label: "11/29(일) 1차⛳", badgeBg: "bg-emerald-200 text-emerald-900", min: 4, max: 14, wind: 4.2, pop: 10, code: 1 },
-        { date: "2026-11-30", label: "11/30(월) 2차⛳", badgeBg: "bg-blue-200 text-blue-900", min: 3, max: 12, wind: 3.1, pop: 0, code: 0 }
-      ];
-
-      let sunDetail = { temp: 13, apparent: 11, wind: 4.2, windDir: "북서", pop: 10, humidity: 55, code: 1 };
-      let monDetail = { temp: 5, apparent: 2, wind: 3.1, windDir: "북", pop: 0, humidity: 62, code: 0 };
-      let isLiveFetched = false;
-
-      try {
-        const url = "https://api.open-meteo.com/v1/forecast?latitude=34.991&longitude=126.382&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&hourly=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation_probability,weather_code,wind_speed_10m,wind_direction_10m&wind_speed_unit=ms&timezone=Asia%2FSeoul&start_date=2026-11-27&end_date=2026-11-30";
-        const res = await fetch(url);
-        if (res.ok) {
-          const data = await res.json();
-          if (data.daily && data.daily.time && data.daily.time.length === 4) {
-            for (let i = 0; i < 4; i++) {
-              daysData[i].min = Math.round(data.daily.temperature_2m_min[i]);
-              daysData[i].max = Math.round(data.daily.temperature_2m_max[i]);
-              daysData[i].wind = Number(data.daily.wind_speed_10m_max[i]).toFixed(1);
-              daysData[i].pop = data.daily.precipitation_probability_max[i] ?? 0;
-              daysData[i].code = data.daily.weather_code[i];
-            }
-          }
-          if (data.hourly && data.hourly.time) {
-            // 11/29 12:00~15:00 평균 (인덱스: 2일*24 + 12 = 60 ~ 63)
-            const idxSun = data.hourly.time.indexOf("2026-11-29T13:00");
-            if (idxSun !== -1) {
-              sunDetail = {
-                temp: Math.round(data.hourly.temperature_2m[idxSun]),
-                apparent: Math.round(data.hourly.apparent_temperature[idxSun]),
-                wind: Number(data.hourly.wind_speed_10m[idxSun]).toFixed(1),
-                windDir: degToCompass(data.hourly.wind_direction_10m[idxSun]),
-                pop: data.hourly.precipitation_probability[idxSun] ?? 0,
-                humidity: data.hourly.relative_humidity_2m[idxSun] ?? 55,
-                code: data.hourly.weather_code[idxSun]
-              };
-            }
-            // 11/30 09:00~11:00 기준 (인덱스: 2026-11-30T09:00)
-            const idxMon = data.hourly.time.indexOf("2026-11-30T09:00");
-            if (idxMon !== -1) {
-              monDetail = {
-                temp: Math.round(data.hourly.temperature_2m[idxMon]),
-                apparent: Math.round(data.hourly.apparent_temperature[idxMon]),
-                wind: Number(data.hourly.wind_speed_10m[idxMon]).toFixed(1),
-                windDir: degToCompass(data.hourly.wind_direction_10m[idxMon]),
-                pop: data.hourly.precipitation_probability[idxMon] ?? 0,
-                humidity: data.hourly.relative_humidity_2m[idxMon] ?? 60,
-                code: data.hourly.weather_code[idxMon]
-              };
-            }
-          }
-          isLiveFetched = true;
-        }
-      } catch (e) {
-        console.warn("실시간 기상 API 폴백 모드 사용:", e);
-      }
-
-      // 상태 표시 업데이트
-      const now = new Date();
-      const timeStr = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-      statusEl.innerHTML = isLiveFetched
-        ? `<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> 실시간 기상청·ECMWF 연동 완료 (${timeStr} 기준 · 무안CC 좌표)`
-        : `<i class="fa-solid fa-circle-info text-sky-600 mr-1"></i> 무안·목포 기준 예보 반영 (${timeStr} 조회)`;
-
-      // 1) 4일 요약 그리드 렌더링
-      const gridEl = document.getElementById('daily-weather-grid');
-      gridEl.innerHTML = daysData.map((d, idx) => {
-        const w = decodeWeatherCode(d.code);
-        const isGolfDay = idx >= 2;
-        const borderClass = idx === 2 ? "border-emerald-300 bg-emerald-50/40" : (idx === 3 ? "border-blue-300 bg-blue-50/40" : "border-slate-200 bg-slate-50");
-        return `
-          <div class="border ${borderClass} rounded-2xl p-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-black ${d.badgeBg} px-2 py-0.5 rounded">${d.label}</span>
-              <span class="text-lg">${w.icon}</span>
-            </div>
-            <div class="mt-1.5 flex items-baseline gap-1">
-              <span class="text-lg font-black text-blue-600">${d.min}°</span>
-              <span class="text-slate-400 text-xs">/</span>
-              <span class="text-lg font-black text-rose-600">${d.max}°</span>
-              <span class="text-[11px] text-slate-500 font-bold ml-auto">바람 ${d.wind}m/s</span>
-            </div>
-            <div class="text-xs text-slate-600 font-bold mt-0.5 flex justify-between">
-              <span>${w.text}</span>
-              <span>강수 ${d.pop}%</span>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      // 2) 일요일 & 월요일 골프지수 카드 렌더링
-      const sunIdx = calcGolfIndex(sunDetail.temp, sunDetail.wind, sunDetail.pop, sunDetail.code);
-      const monIdx = calcGolfIndex(monDetail.temp, monDetail.wind, monDetail.pop, monDetail.code);
-      const sunW = decodeWeatherCode(sunDetail.code);
-      const monW = decodeWeatherCode(monDetail.code);
-
-      document.getElementById('golf-card-sun').innerHTML = `
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-1.5">
-            <span class="text-xs font-black text-emerald-900 bg-emerald-200 px-2.5 py-0.5 rounded-md">1차 · 11/29(일) 11:54</span>
-            <span class="text-lg">${sunW.icon}</span>
-          </div>
-          <span class="text-xs font-black bg-emerald-700 text-white px-2.5 py-1 rounded-full">
-            골프지수 ${sunIdx.score} (${sunIdx.label})
-          </span>
+    <!-- 최종 회비 정산 -->
+    <div class="card actual-card">
+      <h2>💰 모임통장(‘부자클럽’) 최종 정산 및 환급 내역</h2>
+      <div class="summary-grid">
+        <div class="stat-box">
+          <div class="label">총 모금 원금 (1인 60만 원)</div>
+          <div class="value">2,400,000원</div>
         </div>
-        <div class="grid grid-cols-3 gap-2 bg-white/90 rounded-xl p-2.5 text-center border border-emerald-200">
-          <div>
-            <div class="text-[11px] text-slate-500 font-bold">티오프 기온</div>
-            <div class="text-base font-black text-slate-900">${sunDetail.temp}°C</div>
-            <div class="text-[11px] text-emerald-700 font-bold">체감 ${sunDetail.apparent}°C</div>
-          </div>
-          <div>
-            <div class="text-[11px] text-slate-500 font-bold">풍향 / 풍속</div>
-            <div class="text-base font-black text-slate-900">${sunDetail.windDir} ${sunDetail.wind}m/s</div>
-            <div class="text-[11px] text-slate-600 font-bold">${sunDetail.wind >= 4 ? "오후 바닷바람" : "바람 양호"}</div>
-          </div>
-          <div>
-            <div class="text-[11px] text-slate-500 font-bold">강수 / 습도</div>
-            <div class="text-base font-black text-blue-600">${sunDetail.pop}% · ${sunDetail.humidity}%</div>
-            <div class="text-[11px] text-slate-600 font-bold">${sunW.text}</div>
-          </div>
+        <div class="stat-box">
+          <div class="label">총 지출 합계 (16건)</div>
+          <div class="value">1,978,060원</div>
         </div>
-      `;
-
-      document.getElementById('golf-card-mon').innerHTML = `
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-1.5">
-            <span class="text-xs font-black text-blue-900 bg-blue-200 px-2.5 py-0.5 rounded-md">2차 · 11/30(월) 08:37</span>
-            <span class="text-lg">${monW.icon}</span>
-          </div>
-          <span class="text-xs font-black bg-blue-700 text-white px-2.5 py-1 rounded-full">
-            골프지수 ${monIdx.score} (${monIdx.label})
-          </span>
+        <div class="stat-box">
+          <div class="label">정산 대상 잔액 (이자 60원 반영)</div>
+          <div class="value">422,000원</div>
         </div>
-        <div class="grid grid-cols-3 gap-2 bg-white/90 rounded-xl p-2.5 text-center border border-blue-200">
-          <div>
-            <div class="text-[11px] text-slate-500 font-bold">티오프 기온</div>
-            <div class="text-base font-black text-slate-900">${monDetail.temp}°C</div>
-            <div class="text-[11px] text-blue-700 font-bold">체감 ${monDetail.apparent}°C</div>
-          </div>
-          <div>
-            <div class="text-[11px] text-slate-500 font-bold">풍향 / 풍속</div>
-            <div class="text-base font-black text-slate-900">${monDetail.windDir} ${monDetail.wind}m/s</div>
-            <div class="text-[11px] text-slate-600 font-bold">${monDetail.wind >= 4 ? "다소 바람" : "바람 잔잔함"}</div>
-          </div>
-          <div>
-            <div class="text-[11px] text-slate-500 font-bold">강수 / 습도</div>
-            <div class="text-base font-black text-blue-600">${monDetail.pop}% · ${monDetail.humidity}%</div>
-            <div class="text-[11px] text-slate-600 font-bold">${monW.text}</div>
-          </div>
+        <div class="stat-box highlight">
+          <div class="label">1인 균등 환급액 (감사비 제외 후)</div>
+          <div class="value">93,000원</div>
         </div>
-      `;
+      </div>
 
-      // 3) 기온·풍속 연동 맞춤형 복장 추천 렌더링
-      const sunOutfit = getDynamicOutfit('sun', sunDetail.temp, sunDetail.apparent, sunDetail.wind);
-      const monOutfit = getDynamicOutfit('mon', monDetail.temp, monDetail.apparent, monDetail.wind);
+      <p class="diary-p" style="font-size:0.88rem; color:#4b5563; background:#f9fafb; padding:0.75rem; border-radius:10px; margin-bottom:1rem;">
+        ※ <strong>정산 기준:</strong> 11/28(토) 4인 합류 시점부터 공동 회비 지출 반영 (11/27 선발대 케이크·빵 구매분은 성호·은남 별도 정산).<br/>
+        ※ <strong>잔액 배분:</strong> 원금 잔액 421,940원 + 세이프박스 이자 일부 60원 = <strong>422,000원</strong>에서 형진 운전 감사비(기름값) <strong>50,000원</strong>을 우선 배분하고, 나머지 <strong>372,000원</strong>을 4등분(1인당 <strong>93,000원</strong>)하여 정산했습니다.
+      </p>
 
-      document.getElementById('outfit-recommendation-box').innerHTML = `
-        <div class="bg-slate-800/90 rounded-xl p-3 border border-emerald-500/40">
-          <div class="font-black text-emerald-400">${sunOutfit.title}</div>
-          <p class="text-slate-200 mt-1 leading-snug">
-            • <strong>옷차림:</strong> ${sunOutfit.wear}<br>
-            • <strong>포인트:</strong> ${sunOutfit.tip}
-          </p>
-        </div>
-        <div class="bg-slate-800/90 rounded-xl p-3 border border-blue-400/40">
-          <div class="font-black text-sky-300">${monOutfit.title}</div>
-          <p class="text-slate-200 mt-1 leading-snug">
-            • <strong>옷차림:</strong> ${monOutfit.wear}<br>
-            • <strong>포인트:</strong> ${monOutfit.tip}
-          </p>
-        </div>
-      `;
+      <div class="table-wrap" style="margin-bottom:1.25rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>배분 내역</th>
+              <th class="num">최종 입금액</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>형진 · 용미 부부</strong></td>
+              <td>2인 환급액(186,000원) + 운전 감사비(50,000원)</td>
+              <td class="num"><strong>236,000원</strong></td>
+            </tr>
+            <tr>
+              <td><strong>은남</strong></td>
+              <td>1인 균등 환급액</td>
+              <td class="num"><strong>93,000원</strong></td>
+            </tr>
+            <tr>
+              <td><strong>성호</strong></td>
+              <td>1인 균등 환급액</td>
+              <td class="num"><strong>93,000원</strong></td>
+            </tr>
+            <tr class="total-row">
+              <td colspan="2">정산 합계</td>
+              <td class="num">422,000원</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-      // 일정표 본문 & 카톡 복사 텍스트에도 최신 수치 반영
-      document.getElementById('schedule-sun-weather').textContent = `*실시간 골프지수 ${sunIdx.score}(${sunIdx.label}) · 티오프 기온 ${sunDetail.temp}℃ (체감 ${sunDetail.apparent}℃)`;
-      document.getElementById('schedule-mon-weather').textContent = `*실시간 골프지수 ${monIdx.score}(${monIdx.label}) · 티오프 기온 ${monDetail.temp}℃ (체감 ${monDetail.apparent}℃)`;
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>날짜</th>
+              <th>사용처</th>
+              <th>상세 내역</th>
+              <th class="num">금액</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>11/28(토)</td><td>목포 근대역사관</td><td>대인 4인 입장권 (2,000원 × 4)</td><td class="num">8,000원</td></tr>
+            <tr><td>11/28(토)</td><td>장터식당</td><td>꽃게살비빔밥, 병어초무침, 막걸리 등</td><td class="num">107,000원</td></tr>
+            <tr><td>11/28(토)</td><td>아성다이소</td><td>숙소 청소용품 및 생필품</td><td class="num">6,000원</td></tr>
+            <tr><td>11/28(토)</td><td>커피창고로</td><td>에그타르트 포장</td><td class="num">24,000원</td></tr>
+            <tr><td>11/28(토)</td><td>정미옥</td><td>광주식 불고기, 고등어구이 저녁 식사</td><td class="num">74,000원</td></tr>
+            <tr><td>11/28(토)</td><td>카카오택시</td><td>하당 → 남악 기숙사 이동 (2,000 + 7,900)</td><td class="num">9,900원</td></tr>
+            <tr><td>11/28(토)</td><td>지엠마트 남악점</td><td>맥주, 생수, 쓰레기봉투</td><td class="num">32,220원</td></tr>
+            <tr><td>11/29(일)</td><td>장수옥설렁탕</td><td>수육, 소주 1병, 갈비탕 2개</td><td class="num">71,000원</td></tr>
+            <tr><td>11/29(일)</td><td>무안CC (1일차)</td><td>서코스 A→B 라운드 비용</td><td class="num">660,000원</td></tr>
+            <tr><td>11/29(일)</td><td>갈비메이트</td><td>차돌박이·생갈비·갈비살 + 주류(2,400원)</td><td class="num">182,400원</td></tr>
+            <tr><td>11/29(일)</td><td>CU 남악점</td><td>맥주, 사발면 등 야식</td><td class="num">45,540원</td></tr>
+            <tr><td>11/30(월)</td><td>무안CC 조식</td><td>미역국, 청국장, 우거지탕, 막걸리</td><td class="num">53,000원</td></tr>
+            <tr><td>11/30(월)</td><td>무안CC (2일차)</td><td>남코스 B→A 라운드 비용</td><td class="num">460,000원</td></tr>
+            <tr><td>11/30(월)</td><td>무안CC 커피</td><td>라운드 중 커피</td><td class="num">18,000원</td></tr>
+            <tr><td>11/30(월)</td><td>무안갯벌낙지 8호점</td><td>장어탕(아나고) 1kg, 낙지볶음(소), 맥주</td><td class="num">137,000원</td></tr>
+            <tr><td>11/30(월)</td><td>해촌</td><td>바지락죽, 연포탕, 바지락낙지초무침</td><td class="num">90,000원</td></tr>
+            <tr class="total-row">
+              <td colspan="3">총 지출 합계 (16건)</td>
+              <td class="num">1,978,060원</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 
-      latestWeatherSummary.sun = `골프지수 ${sunIdx.score}(${sunIdx.label}), ${sunDetail.temp}℃(체감 ${sunDetail.apparent}℃)`;
-      latestWeatherSummary.mon = `골프지수 ${monIdx.score}(${monIdx.label}), ${monDetail.temp}℃(체감 ${monDetail.apparent}℃)`;
-    }
+  <!-- TAB 2: 사전 계획 (원안) -->
+  <section id="tab-plan" class="tab-panel">
+    <div class="card">
+      <span class="day-tag">1일차 계획 · 2026.11.27(금)</span>
+      <h2>🚗 1팀 선발대(성호·은남) 출발 및 베이스캠프 세팅</h2>
+      <ul class="timeline">
+        <li><span class="time-label">06:00</span> 과천 은남 픽업 후 남도로 선발대 출발</li>
+        <li><span class="time-label">오전</span> 대전 성심당 브런치 및 케이크 3개(영학·규연 팀장·샴페인 파티용) 픽업</li>
+        <li><span class="time-label">오후</span> 부안 내소사 전나무 숲길 산책 ➔ 광주·남악 감사 케이크 전달</li>
+        <li><span class="time-label">저녁</span> 남악 모아엘가 2차 기숙사 입실 및 난방·침구 정돈</li>
+      </ul>
+    </div>
 
-    function switchGuide(tab) {
-      const tabs = ['food', 'cafe', 'spot'];
-      tabs.forEach(t => {
-        const btn = document.getElementById('btn-guide-' + t);
-        const panel = document.getElementById('guide-' + t);
-        if (t === tab) {
-          btn.className = "py-2.5 text-sm font-black rounded-xl bg-amber-600 text-white shadow transition";
-          panel.classList.remove('hidden');
-        } else {
-          btn.className = "py-2.5 text-sm font-bold rounded-xl bg-transparent text-slate-700 transition";
-          panel.classList.add('hidden');
-        }
-      });
-    }
+    <div class="card">
+      <span class="day-tag">2일차 계획 · 2026.11.28(토)</span>
+      <h2>🚡 4인 완전체 합류 & 목포 해상케이블카 원안</h2>
+      <ul class="timeline">
+        <li><span class="time-label">13:00</span> 청주에서 출발한 형진·용미 부부와 목포에서 합류 ➔ 꽃게살 비빔밥 점심</li>
+        <li><span class="time-label">오후 (원안)</span> 목포 해상케이블카 탑승 ➔ 고하도 해안데크 산책 및 유달산 관람 ➔ 커피창고로 에그타르트 포장</li>
+        <li><span class="time-label">17:30</span> 남악 기숙사 차량 주차 완료 후 택시로 하당 이동</li>
+        <li><span class="time-label">저녁 & 밤</span> 하당 로컬 맛집 저녁 만찬 ➔ 숙소 복귀 후 성심당 케이크 + 샴페인 파티</li>
+      </ul>
+    </div>
 
-    function copyFullSchedule() {
-      let text = `[2026 무안CC 4인 골프 투어 최종 확정 일정표]\n\n` +
-                 `📅 일정: 11/27(금) ~ 11/30(월)\n` +
-                 `🚗 이동:\n` +
-                 `  - 0일차(금) 1팀 선발대 출발: 성호·은남(06:00 과천픽업➔성심당➔내소사➔영학·규연 케이크 전달➔기숙사 입실)\n` +
-                 `  - 1일차(토) 2팀 출발: 형진·용미 07:00 출발 ➔ 목포 합류\n` +
-                 `🛏️ 숙소: 남악 모아엘가2차 204동 1101호 (전 일정 0원 연박)\n\n` +
-                 `⛳ 확정 티오프 & 실시간 골프날씨 (무안CC 18홀 셀프):\n` +
-                 `  - 1차: 11/29(일) 11:54 서A (16.5만) / ${latestWeatherSummary.sun}\n` +
-                 `  - 2차: 11/30(월) 08:37 남B (11.5만) / ${latestWeatherSummary.mon}\n\n` +
-                 `🍾 주요 식사 & 하이라이트:\n` +
-                 `  - 토(점심): 너구리식당/장터식당(꽃게살 비빔밥) ➔ 해상케이블카\n` +
-                 `  - 토(저녁): 기숙사 주차 후 택시 이동 ➔ 목포 하당 맛집 만찬 ➔ 샴페인+성심당 케이크 파티\n` +
-                 `  - 일: 맑은 아침국밥 ➔ 가는길 점심 ➔ 11:54 라운드 ➔ 삼호가든 또는 하당 만찬\n` +
-                 `  - 월: 08:37 라운드 ➔ 무안 갯벌낙지직판장 점심 ➔ 해미읍성 ➔ 귀경\n\n` +
-                 `💰 1인 최종 확정 회비: 600,000원 (골프 28만 + 넉넉한 공용경비 32만)\n` +
-                 `   * 팀 2인 기준 1,200,000원 (유류·통행료 각 팀 별도)\n\n` +
-                 `상세 일정 및 실시간 골프날씨·복장 가이드 보기:\n` +
-                 `${window.location.href}`;
+    <div class="card">
+      <span class="day-tag">3일차 계획 · 2026.11.29(일)</span>
+      <h2>⛳ 무안CC 1차 라운딩 (서 A-B 코스)</h2>
+      <ul class="timeline">
+        <li><span class="time-label">오전</span> 기숙사 모닝커피 후 아점 식사 및 무안CC 이동</li>
+        <li><span class="time-label">11:54</span> 무안CC 서 A-B 코스 1차 라운딩 티오프</li>
+        <li><span class="time-label">저녁</span> 라운딩 종료 후 남악 인근 저녁 식사 및 휴식</li>
+      </ul>
+    </div>
 
-      navigator.clipboard.writeText(text).then(() => {
-        alert("최종 확정 일정표 요약문이 복사되었습니다!\n단톡방에 공유해 주세요.");
-      }).catch(() => {
-        prompt("아래 내용을 복사하세요:", text);
-      });
-    }
+    <div class="card">
+      <span class="day-tag">4일차 계획 · 2026.11.30(월)</span>
+      <h2>⛳ 무안CC 2차 라운딩 (남 B-A 코스) 및 귀가</h2>
+      <ul class="timeline">
+        <li><span class="time-label">08:37</span> 무안CC 남 B-A 코스 2차 라운딩 티오프</li>
+        <li><span class="time-label">오후</span> 라운딩 종료 후 점심 식사, 기숙사 정리 후 각자 귀가</li>
+      </ul>
+    </div>
 
-    // 페이지 로드 시 즉시 실시간 날씨 자동 조회 실행
-    window.addEventListener('DOMContentLoaded', () => {
-      fetchLiveWeather(false);
+    <div class="card">
+      <h2>📊 사전 책정 예산안 (총 2,400,000원)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>사전 책정 기준</th>
+              <th class="num">예산액</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>골프 비용</strong></td>
+              <td>1인당 280,000원 × 4인 (2회 라운딩 그린피·카트·캐디피)</td>
+              <td class="num">1,120,000원</td>
+            </tr>
+            <tr>
+              <td><strong>공동 경비</strong></td>
+              <td>1인당 320,000원 × 4인 (식비·주류·간식·이동비)</td>
+              <td class="num">1,280,000원</td>
+            </tr>
+            <tr>
+              <td><strong>숙박 비용</strong></td>
+              <td>남악 모아엘가 2차 기숙사 이용</td>
+              <td class="num">0원</td>
+            </tr>
+            <tr class="total-row">
+              <td colspan="2">사전 모금 총액 (팀당 1,200,000원)</td>
+              <td class="num">2,400,000원</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: 계획 vs 실행 비교 -->
+  <section id="tab-compare" class="tab-panel">
+    <div class="card">
+      <h2>⚖️ 한눈에 보는 계획(Plan) vs 실제 실행(Actual) 비교</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>항목</th>
+              <th>📋 사전 계획 (Plan)</th>
+              <th>📖 실제 실행 (Actual)</th>
+              <th>상태</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>11/28(토) 점심</strong></td>
+              <td>꽃게살 비빔밥 (너구리식당/장터식당)</td>
+              <td><strong>장터식당 본점</strong> (대기 22팀 ➔ 쫀드기 에피타이저 ➔ 꽃게살·꽃게탕·병어초무침)</td>
+              <td><span class="pill pill-same">달성+α</span></td>
+            </tr>
+            <tr>
+              <td><strong>11/28(토) 오후 관광</strong></td>
+              <td>목포 해상케이블카 & 고하도·유달산</td>
+              <td><strong>강풍에 의한 케이블카 운행 취소</strong> ➔ <strong>목포 근대역사관 1·2관</strong> 관람 + 커피창고로 에그타르트</td>
+              <td><span class="pill pill-actual">현장 변경</span></td>
+            </tr>
+            <tr>
+              <td><strong>11/28(토) 저녁·야식</strong></td>
+              <td>택시로 하당 이동 ➔ 해산물 만찬 ➔ 샴페인 파티</td>
+              <td>비로 택시 호출 실패 ➔ 탑텐 쇼핑 ➔ <strong>정미옥</strong>(불고기·고등어구이) ➔ <strong>돔페리뇽 & 홍시롤케이크</strong></td>
+              <td><span class="pill pill-actual">유연 대처</span></td>
+            </tr>
+            <tr>
+              <td><strong>11/29(일) 아점 & 이동</strong></td>
+              <td>아침 식사 후 무안CC 이동</td>
+              <td>용미 모닝커피 ➔ <strong>장수옥 설렁탕</strong>(수육·갈비탕) ➔ 스벅 커피 ➔ <strong>음주단속 무사 통과</strong></td>
+              <td><span class="pill pill-actual">에피소드</span></td>
+            </tr>
+            <tr>
+              <td><strong>11/29(일) 1차 라운드</strong></td>
+              <td>무안CC 서 A-B 코스 (11:54)</td>
+              <td>화창한 초겨울 날씨 속 <strong>서코스 A→B</strong> 완주 (성호 개인카드 선결제 후 정산)</td>
+              <td><span class="pill pill-same">계획 일치</span></td>
+            </tr>
+            <tr>
+              <td><strong>11/29(일) 저녁</strong></td>
+              <td>남악 인근 저녁 식사</td>
+              <td><strong>갈비메이트</strong> (소주·맥주 각 2,400원의 기적!) + CU 편의점 야식</td>
+              <td><span class="pill pill-same">대만족</span></td>
+            </tr>
+            <tr>
+              <td><strong>11/30(월) 2차 라운드</strong></td>
+              <td>무안CC 남 B-A 코스 (08:37)</td>
+              <td>클럽하우스 조식 후 <strong>남코스 B→A</strong> 진행 (긴 이동 구간 덕에 경치 최고·전원 대만족)</td>
+              <td><span class="pill pill-same">계획 일치</span></td>
+            </tr>
+            <tr>
+              <td><strong>11/30(월) 귀가 전 식사</strong></td>
+              <td>라운드 후 점심 식사 및 귀가</td>
+              <td><strong>무안갯벌낙지 8호점</strong>(장어탕·낙지볶음) ➔ 낮잠·청소 ➔ 평화광장 <strong>해촌</strong> 만찬 후 귀가</td>
+              <td><span class="pill pill-same">미식 피날레</span></td>
+            </tr>
+            <tr>
+              <td><strong>총 예산 및 정산</strong></td>
+              <td>총 모금액 2,400,000원 예산 편성</td>
+              <td>총 지출 <strong>1,978,060원</strong> / 잔액 <strong>422,000원</strong> (감사비 5만 원 + 1인당 <strong>93,000원</strong> 환급)</td>
+              <td><span class="pill pill-same">알뜰 정산</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    2026 무안CC 남도 골프 투어 · 성호 · 은남 · 형진 · 용미
+  </footer>
+</div>
+
+<script>
+  function switchTab(tabId) {
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === tabId);
     });
-  </script>
+    document.querySelectorAll('.tab-panel').forEach(panel => {
+      panel.classList.toggle('active', panel.id === 'tab-' + tabId);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
 </body>
 </html>
